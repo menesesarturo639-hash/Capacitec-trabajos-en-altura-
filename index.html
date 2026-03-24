@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capacitación en Trabajos en Altura</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <div id="login-section" class="container active">
+        <div class="industrial-panel">
+            <h1>⚠️ ACCESO RESTRINGIDO</h1>
+            <h2>Portal de Seguridad Industrial</h2>
+            <div class="form-group">
+                <label for="username">Usuario:</label>
+                <input type="text" id="username" placeholder="Ingresa tu usuario">
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" placeholder="Ingresa tu contraseña">
+            </div>
+            <button onclick="verificarLogin()">INGRESAR AL SISTEMA</button>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="onboarding-section" class="container hidden">
+        <div class="industrial-panel">
+            <h1>REGISTRO DE OPERADOR</h1>
+            <p>Ingresa tus datos exactamente como deseas que aparezcan en tu constancia oficial (DC-3 / Diploma).</p>
+            <div class="form-group">
+                <label for="fullname">Nombre Completo:</label>
+                <input type="text" id="fullname" placeholder="Ej. Juan Pérez García">
+            </div>
+            <div class="form-group">
+                <label for="city">Ciudad:</label>
+                <input type="text" id="city" placeholder="Ej. Irapuato">
+            </div>
+            <div class="form-group">
+                <label for="state">Estado:</label>
+                <input type="text" id="state" placeholder="Ej. Guanajuato">
+            </div>
+            <button onclick="guardarDatosUsuario()">INICIAR CAPACITACIÓN</button>
+        </div>
+    </div>
+
+    <div id="main-menu" class="container hidden">
+        <header class="header-industrial">
+            <h1>SISTEMA DE PREVENCIÓN DE CAÍDAS</h1>
+            <p>Operador: <span id="display-name"></span></p>
+        </header>
+        <div class="warning-banner">
+            <p><strong>RECOMENDACIÓN:</strong> Sigue el orden de los módulos para garantizar la comprensión técnica y normativa.</p>
+        </div>
+        <div class="grid-menu">
+            <button class="mod-btn" onclick="abrirModulo(1)">Módulo 1: Marco Legal</button>
+            <button class="mod-btn" onclick="abrirModulo(2)">Módulo 2: Riesgos</button>
+            <button class="mod-btn" onclick="abrirModulo(3)">Módulo 3: EPP</button>
+            <button class="mod-btn" onclick="abrirModulo(4)">Módulo 4: Sistemas de Protección</button>
+            <button class="mod-btn" onclick="abrirModulo(5)">Módulo 5: Procedimientos</button>
+            <button class="mod-btn" onclick="abrirModulo(6)">Módulo 6: Rescate</button>
+            <button class="exam-btn" onclick="iniciarExamenFinal()">EXAMEN FINAL</button>
+        </div>
+    </div>
+
+    <div id="module-section" class="container hidden">
+        <button class="back-btn" onclick="volverAlMenu()">⬅ Volver al Menú</button>
+        <div id="module-content" class="industrial-panel content-panel">
+            </div>
+    </div>
+
+    <div id="final-exam-section" class="container hidden">
+        <div class="industrial-panel">
+            <h1>EVALUACIÓN FINAL DE COMPETENCIAS</h1>
+            <p>Debes obtener un mínimo de <strong>8.0 (16 aciertos)</strong> para aprobar y descargar tu diploma.</p>
+            <div id="final-questions-container"></div>
+            <button onclick="calificarExamenFinal()" class="submit-btn">ENVIAR EVALUACIÓN</button>
+            <div id="final-results"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
